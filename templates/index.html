@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Studywise — Student Marks Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Studywise home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>studywise</span>
+        </a>
+        <span class="status"><span class="status-dot"></span> Prediction model ready</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">STUDENT PERFORMANCE</p>
+          <h1>A little more study.<br><span>What could it mean?</span></h1>
+          <p class="intro-copy">Explore how study time relates to marks with a simple linear regression model.</p>
+        </section>
+
+        <section class="dashboard" aria-label="Student marks prediction dashboard">
+          <div class="left-column">
+            <section class="card predictor-card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">YOUR ESTIMATE</p>
+                  <h2>Predict a score</h2>
+                </div>
+                <span class="icon-badge" aria-hidden="true">↗</span>
+              </div>
+              <form id="prediction-form">
+                <label for="hours">Hours studied</label>
+                <div class="input-row">
+                  <input id="hours" name="hours" type="number" min="0" max="24" step="0.5" value="7" required>
+                  <span class="input-suffix">hrs</span>
+                </div>
+                <p class="field-hint">Enter a value from 0 to 24 hours.</p>
+                <button id="predict-button" type="submit" disabled>
+                  <span>Calculate estimate</span><span aria-hidden="true">→</span>
+                </button>
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+              </form>
+
+              <div id="result" class="result" aria-live="polite" hidden>
+                <div>
+                  <p class="eyebrow">PREDICTED MARKS</p>
+                  <p class="result-value"><span id="predicted-marks">—</span><span class="result-unit">/ 100</span></p>
+                </div>
+                <p id="result-note" class="result-note"></p>
+              </div>
+            </section>
+
+            <section class="card metrics-card" aria-labelledby="metrics-title">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">MODEL SNAPSHOT</p>
+                  <h2 id="metrics-title">How it performs</h2>
+                </div>
+                <span class="icon-badge icon-badge-soft" aria-hidden="true">◎</span>
+              </div>
+              <div class="metric-grid">
+                <div class="metric">
+                  <p class="metric-label">Mean absolute error</p>
+                  <p class="metric-value"><span id="mae-value">—</span><span class="metric-unit"> marks</span></p>
+                  <p class="metric-caption">Average test-set prediction error</p>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">R² score</p>
+                  <p class="metric-value" id="r2-value">—</p>
+                  <p class="metric-caption">Test-set fit indicator</p>
+                </div>
+              </div>
+              <p class="data-caption"><span id="sample-count">—</span> sample records · Evaluation uses a held-out split</p>
+            </section>
+          </div>
+
+          <section class="card chart-card" aria-labelledby="chart-title">
+            <div class="card-heading chart-heading">
+              <div>
+                <p class="eyebrow">THE BIG PICTURE</p>
+                <h2 id="chart-title">Study time &amp; marks</h2>
+              </div>
+              <span class="chart-legend"><span class="legend-dot"></span> Actual marks</span>
+            </div>
+            <p class="chart-description">Each dot is a sample from the dataset. The line shows the model’s trend.</p>
+            <div class="chart-wrap">
+              <svg id="prediction-chart" role="img" aria-label="Chart showing study hours and actual marks with a regression line"></svg>
+            </div>
+            <div class="chart-foot">
+              <span>HOURS STUDIED</span>
+              <span>Values are based on a small demo dataset</span>
+            </div>
+          </section>
+        </section>
+        <p class="disclaimer">This is an educational estimate, not a guarantee of academic performance. Predictions beyond the observed data range are extrapolations.</p>
+      </main>
+      <footer><span>STUDYWISE</span><span>Built for learning, one estimate at a time.</span></footer>
+    </div>
+  </body>
+</html>
