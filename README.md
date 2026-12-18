@@ -177,5 +177,3 @@ python -m unittest discover -s tests -v
 
 **Praveenkumar R.**
 ---
-
-⭐ If you find this project useful, consider giving it a star!
